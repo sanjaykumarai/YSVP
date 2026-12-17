@@ -79,7 +79,7 @@ def _make_tags(keywords: list, tier: str) -> str:
     base = [kw.lower() for kw in keywords]
     if tier == "high":
         extras = random.sample(
-            ["viral", "trending", "2024", "how to", "tutorial",
+            ["viral", "trending", "2026", "how to", "tutorial",
              "beginner", "advanced", "tips", "tricks", "secrets"], k=random.randint(5, 8)
         )
         return ",".join(list(dict.fromkeys(base + extras))[:random.randint(10, 15)])
