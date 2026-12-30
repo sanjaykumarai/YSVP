@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YouTube Video Success Predictor · Creator Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Ambient Background Glow -->
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="4" width="20" height="16" rx="4" fill="#FF3B47" />
+            <polygon points="10,8.5 16,12 10,15.5" fill="#FFFFFF" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">YouTube Video Success Predictor</span>
+          <span class="brand-sub">Creator Analytics · Pre-Publish ML Studio</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="preset-group" role="group" aria-label="Sample video presets">
+          <span class="preset-label">Presets:</span>
+          <button type="button" class="preset-btn" data-preset="ai_guide">AI Tutorial</button>
+          <button type="button" class="preset-btn" data-preset="viral_tech">Viral Launch</button>
+          <button type="button" class="preset-btn" data-preset="small_vlog">Small Vlog</button>
+        </div>
+
+        <div id="engine-status" class="engine-pill">
+          <span class="engine-dot engine-dot-loading"></span>
+          <span>Loading ML…</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="studio-shell">
+    <!-- Alert Banner -->
+    <div id="alert-banner" class="alert-banner hidden" role="alert"></div>
+
+    <!-- Bento Studio Workspace -->
+    <section class="studio-grid" aria-label="Video configuration workspace">
+      <!-- LEFT COLUMN: Inputs -->
+      <div class="studio-col-main">
+        <!-- Card 1: Content & SEO -->
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <span class="card-eyebrow">01 · Content &amp; Metadata</span>
+              <h2 class="card-title">Title, Description &amp; Tags</h2>
+            </div>
+            <span id="title-char-badge" class="head-pill">50 / 60 optimal</span>
+          </div>
+
+          <div class="field">
+            <label for="video-title">
+              <span>Video Title</span>
+              <span class="field-hint">Aim for 50–70 characters for peak CTR</span>
+            </label>
+            <input
+              id="video-title"
+              type="text"
+              value=""
+              placeholder="e.g. How to Build an AI App in 30 Days — Complete Guide"
+            />
+            <div class="char-meter" aria-hidden="true">
+              <div id="title-char-bar" class="char-meter-fill"></div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="video-description">
+              <span>Description</span>
+              <span class="field-hint">Context &amp; keywords boost TF-IDF matching</span>
+            </label>
+            <textarea id="video-description" rows="3" placeholder="Describe what viewers will learn or experience in this video…"></textarea>
+          </div>
+
+          <div class="field" style="margin-bottom: 0;">
+            <label for="video-tags">
+              <span>Tags (comma-separated)</span>
+              <span class="field-hint">10–15 targeted tags recommended</span>
+            </label>
+            <input
+              id="video-tags"
+              type="text"
+              value=""
+              placeholder="e.g. ai, tutorial, how to, machine learning, python, guide"
+            />
+            <div id="live-tag-chips" class="live-tag-chips" aria-label="Parsed tags"></div>
+          </div>
+        </article>
+
+        <!-- Card 2: Publishing & Schedule -->
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <span class="card-eyebrow">02 · Publishing &amp; Schedule</span>
+              <h2 class="card-title">Category, Duration &amp; Upload Slot</h2>
+            </div>
+            <span id="slot-peak-badge" class="head-pill head-pill-good">Peak Window</span>
+          </div>
+
+          <div class="two-col">
+            <div class="field">
+              <label for="category"><span>Category</span></label>
+              <select id="category">
+                <option value="Education" selected>Education</option>
+                <option value="Entertainment">Entertainment</option>
+                <option value="Tech">Tech</option>
+                <option value="Gaming">Gaming</option>
+                <option value="Music">Music</option>
+                <option value="News">News</option>
+                <option value="Sports">Sports</option>
+                <option value="Cooking">Cooking</option>
+                <option value="Travel">Travel</option>
+                <option value="Fashion">Fashion</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <div class="slider-top">
+                <label for="duration-min">Video Duration</label>
+                <span id="duration-val" class="value-badge">12 min</span>
+              </div>
+              <input id="duration-min" class="styled-range" type="range" min="1" max="90" step="1" value="12" />
+              <div class="range-scale"><span>1m</span><span>45m</span><span>90m</span></div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>
+              <span>Upload Day</span>
+              <span class="field-hint">Wed–Sat generally see stronger launch velocity</span>
+            </label>
+            <div id="upload-day-pills" class="day-pills" role="radiogroup" aria-label="Upload Day">
+              <button type="button" class="day-pill" data-day="Monday">Mon</button>
+              <button type="button" class="day-pill" data-day="Tuesday">Tue</button>
+              <button type="button" class="day-pill" data-day="Wednesday">Wed</button>
+              <button type="button" class="day-pill active" data-day="Thursday">Thu</button>
+              <button type="button" class="day-pill" data-day="Friday">Fri</button>
+              <button type="button" class="day-pill" data-day="Saturday">Sat</button>
+              <button type="button" class="day-pill" data-day="Sunday">Sun</button>
+            </div>
+            <select id="upload-day" class="sr-only" aria-hidden="true" tabindex="-1">
+              <option value="Monday">Monday</option>
+              <option value="Tuesday">Tuesday</option>
+              <option value="Wednesday">Wednesday</option>
+              <option value="Thursday" selected>Thursday</option>
+              <option value="Friday">Friday</option>
+              <option value="Saturday">Saturday</option>
+              <option value="Sunday">Sunday</option>
+            </select>
+          </div>
+
+          <div class="field" style="margin-bottom: 0;">
+            <div class="slider-top">
+              <label for="upload-hour">Upload Hour (24h)</label>
+              <span id="upload-hour-val" class="value-badge">16:00</span>
+            </div>
+            <input id="upload-hour" class="styled-range" type="range" min="0" max="23" step="1" value="16" />
+            <div class="range-scale">
+              <span>00:00</span>
+              <span class="peak-marker">Peak: 14:00–20:00</span>
+              <span>23:00</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3: Thumbnail & Contextual Signals -->
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <span class="card-eyebrow">03 · Visual &amp; External Signals</span>
+              <h2 class="card-title">Thumbnail CTR &amp; Trend Context</h2>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="slider-top">
+              <label for="brightness-score">Thumbnail Brightness</label>
+              <div class="brightness-readout">
+                <span id="brightness-swatch" class="brightness-swatch"></span>
+                <span id="brightness-val" class="value-badge">0.70</span>
+              </div>
+            </div>
+            <input id="brightness-score" class="styled-range" type="range" min="0" max="1" step="0.01" value="0.70" />
+            <div class="range-scale"><span>Dark (0.0)</span><span>Balanced (0.5)</span><span>Bright (1.0)</span></div>
+          </div>
+
+          <div class="switch-grid">
+            <label class="switch-card" for="has-face">
+              <div class="switch-info">
+                <span class="switch-title">Human Face</span>
+                <span class="switch-desc">~35% higher CTR</span>
+              </div>
+              <span class="switch">
+                <input id="has-face" type="checkbox" checked />
+                <span class="switch-slider"></span>
+              </span>
+            </label>
+
+            <label class="switch-card" for="has-text-thumbnail">
+              <div class="switch-info">
+                <span class="switch-title">Thumbnail Text</span>
+                <span class="switch-desc">Bold hook overlay</span>
+              </div>
+              <span class="switch">
+                <input id="has-text-thumbnail" type="checkbox" checked />
+                <span class="switch-slider"></span>
+              </span>
+            </label>
+
+            <label class="switch-card" for="is-trending">
+              <div class="switch-info">
+                <span class="switch-title">Trending Topic</span>
+                <span class="switch-desc">Active search spike</span>
+              </div>
+              <span class="switch">
+                <input id="is-trending" type="checkbox" />
+                <span class="switch-slider"></span>
+              </span>
+            </label>
+
+            <label class="switch-card" for="is-seasonal">
+              <div class="switch-info">
+                <span class="switch-title">Seasonal Event</span>
+                <span class="switch-desc">Holiday / recurring</span>
+              </div>
+              <span class="switch">
+                <input id="is-seasonal" type="checkbox" />
+                <span class="switch-slider"></span>
+              </span>
+            </label>
+          </div>
+        </article>
+      </div>
+
+      <!-- RIGHT COLUMN: Live YouTube Preview + SEO Health + Channel Profile -->
+      <aside class="studio-col-side">
+        <!-- Card 4: Live YouTube Preview & SEO Health -->
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <span class="card-eyebrow">Live Feed Mockup</span>
+              <h2 class="card-title">YouTube Card &amp; SEO Health</h2>
+            </div>
+            <span id="seo-overall-badge" class="head-pill">Score: 80%</span>
+          </div>
+
+          <!-- Realistic YouTube Video Card Mockup -->
+          <div class="yt-preview">
+            <div id="yt-thumb" class="yt-thumb">
+              <div class="yt-thumb-bg"></div>
+              <div id="yt-thumb-face" class="yt-thumb-face" title="Human face signal active">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="12" cy="8" r="4" />
+                  <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
+                </svg>
+                <span>Face</span>
+              </div>
+              <div id="yt-thumb-text" class="yt-thumb-overlay">AI APP GUIDE</div>
+              <span id="yt-thumb-duration" class="yt-duration">12:00</span>
+            </div>
+            <div class="yt-meta">
+              <div class="yt-avatar" aria-hidden="true">YT</div>
+              <div class="yt-meta-text">
+                <div id="yt-preview-title" class="yt-title">How to Build an AI App in 30 Days — Complete Guide</div>
+                <div id="yt-preview-sub" class="yt-sub">Your Channel · 5K subs · Education · Thu 16:00</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Compact Non-Wrapping SEO Metrics -->
+          <div class="seo-metrics-stack">
+            <div class="seo-metric-row">
+              <div class="seo-metric-left">
+                <span class="seo-metric-name">Title Length</span>
+                <span id="seo-title-val" class="seo-metric-val">50 / 60 chars</span>
+              </div>
+              <span id="seo-title-pill" class="status-pill status-good">Good</span>
+            </div>
+
+            <div class="seo-metric-row">
+              <div class="seo-metric-left">
+                <span class="seo-metric-name">Tags Count</span>
+                <span id="seo-tags-val" class="seo-metric-val">8 tags</span>
+              </div>
+              <span id="seo-tags-pill" class="status-pill status-warn">Needs work</span>
+            </div>
+
+            <div class="seo-metric-row">
+              <div class="seo-metric-left">
+                <span class="seo-metric-name">Keyword Match</span>
+                <span id="seo-kwm-val" class="seo-metric-val">0%</span>
+              </div>
+              <span id="seo-kwm-pill" class="status-pill status-good">Good</span>
+            </div>
+          </div>
+
+          <hr class="card-divider" />
+          <div class="mini-label-row">
+            <span class="mini-label">Top Power Words</span>
+            <span class="mini-hint">Click to add</span>
+          </div>
+          <div id="seo-power-words" class="pw-wrap"></div>
+        </article>
+
+        <!-- Card 5: Channel Profile & Historical Engagement -->
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <span class="card-eyebrow">04 · Channel Baseline</span>
+              <h2 class="card-title">Channel &amp; Engagement Stats</h2>
+            </div>
+          </div>
+
+          <div class="two-col-tight">
+            <div class="field">
+              <label for="subscribers"><span>Subscribers</span></label>
+              <input id="subscribers" type="number" min="0" step="500" value="" placeholder="e.g. 5000" />
+            </div>
+            <div class="field">
+              <label for="channel_views"><span>Total Views</span></label>
+              <input id="channel_views" type="number" min="0" step="5000" value="" placeholder="e.g. 200000" />
+            </div>
+            <div class="field">
+              <label for="num_videos"><span>Videos Published</span></label>
+              <input id="num_videos" type="number" min="1" step="1" value="" placeholder="e.g. 30" />
+            </div>
+            <div class="field">
+              <label for="channel_age_days"><span>Channel Age (days)</span></label>
+              <input id="channel_age_days" type="number" min="1" step="30" value="" placeholder="e.g. 365" />
+            </div>
+          </div>
+
+          <hr class="card-divider" />
+          <div class="mini-label-row" style="margin-bottom: 10px;">
+            <span class="mini-label">Historical Avg / Video (Last 10–20)</span>
+          </div>
+
+          <div class="three-col-tight">
+            <div class="field">
+              <label for="avg_views_hist"><span>Views</span></label>
+              <input id="avg_views_hist" type="number" min="0" step="100" value="" placeholder="e.g. 3000" />
+            </div>
+            <div class="field">
+              <label for="avg_likes"><span>Likes</span></label>
+              <input id="avg_likes" type="number" min="0" step="10" value="" placeholder="e.g. 120" />
+            </div>
+            <div class="field">
+              <label for="avg_comments"><span>Comments</span></label>
+              <input id="avg_comments" type="number" min="0" step="5" value="" placeholder="e.g. 15" />
+            </div>
+          </div>
+
+          <!-- Read-Only 2-Column Ratio Cards -->
+          <div class="ratio-grid">
+            <div class="ratio-card">
+              <span class="ratio-label">Like-to-View Ratio</span>
+              <span id="metric-lvr" class="ratio-val">0.0000</span>
+              <span id="metric-lvr-rate" class="ratio-sub">0.00% rate</span>
+            </div>
+            <div class="ratio-card">
+              <span class="ratio-label">Comment-to-View Ratio</span>
+              <span id="metric-cvr" class="ratio-val">0.0000</span>
+              <span id="metric-cvr-rate" class="ratio-sub">0.00% rate</span>
+            </div>
+          </div>
+        </article>
+      </aside>
+    </section>
+
+    <!-- Primary Action Bar -->
+    <div class="cta-bar">
+      <button id="predict-btn" class="cta-btn" type="button">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" />
+          <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" />
+        </svg>
+        <span>Predict Video Performance</span>
+      </button>
+    </div>
+
+    <!-- Prediction Results Dashboard -->
+    <section id="results-section" class="results-section hidden" aria-live="polite">
+      <div class="results-header-bar">
+        <div>
+          <span class="card-eyebrow">ML Inference Output</span>
+          <h2 class="results-title">Performance Forecast &amp; Optimization Playbook</h2>
+        </div>
+        <span id="last-updated-tag" class="head-pill">Updated live</span>
+      </div>
+
+      <!-- 3-Column KPI Strip -->
+      <div class="kpi-grid">
+        <div class="kpi-card kpi-card-tier">
+          <div class="kpi-gauge-wrap" aria-hidden="true">
+            <svg class="kpi-gauge" viewBox="0 0 84 84">
+              <circle class="gauge-track" cx="42" cy="42" r="34" />
+              <circle id="gauge-arc" class="gauge-arc" cx="42" cy="42" r="34" />
+            </svg>
+            <span id="gauge-pct" class="gauge-pct">0%</span>
+          </div>
+          <div class="kpi-tier-text">
+            <div class="kpi-label">Prediction Tier</div>
+            <div id="kpi-tier" class="kpi-value">—</div>
+            <div id="kpi-tier-note" class="kpi-sub">—</div>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-label">Expected Reach</div>
+          <div id="kpi-reach" class="kpi-value">—</div>
+          <div class="kpi-sub">Projected view bracket</div>
+          <div class="bracket-bar" aria-hidden="true">
+            <span id="bracket-low" class="bracket-seg">Low</span>
+            <span id="bracket-med" class="bracket-seg">Medium</span>
+            <span id="bracket-high" class="bracket-seg">High</span>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-header-inline">
+            <span class="kpi-label" style="margin:0;">RF vs. LR Consensus</span>
+            <span id="consensus-badge" class="status-pill status-good">Agree</span>
+          </div>
+          <div id="kpi-rf-conf" class="kpi-value">—</div>
+          <div id="kpi-lr-conf" class="kpi-sub">—</div>
+        </div>
+      </div>
+
+      <!-- Charts Row -->
+      <div class="charts-grid">
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <span class="card-eyebrow">Distribution</span>
+              <h3 class="card-title">Class Probabilities</h3>
+            </div>
+          </div>
+          <div id="prob-chart" class="prob-chart"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-head chart-head-wrap">
+            <div>
+              <span class="card-eyebrow">Model Explainability</span>
+              <h3 class="card-title">Top Feature Importances (Random Forest)</h3>
+            </div>
+            <div class="fi-filters" role="group" aria-label="Filter feature importances">
+              <button type="button" class="fi-filter-btn active" data-fi-filter="all">All</button>
+              <button type="button" class="fi-filter-btn" data-fi-filter="nlp">Text / NLP</button>
+              <button type="button" class="fi-filter-btn" data-fi-filter="channel">Channel</button>
+              <button type="button" class="fi-filter-btn" data-fi-filter="seo">SEO / Meta</button>
+            </div>
+          </div>
+          <div id="fi-chart" class="fi-chart"></div>
+        </article>
+      </div>
+
+      <!-- Playbook: Insights + One-Click Pills -->
+      <div class="playbook-grid">
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <span class="card-eyebrow">Diagnostics</span>
+              <h3 class="card-title">Actionable Insights</h3>
+            </div>
+            <div id="insights-counts" class="insights-counts"></div>
+          </div>
+          <div id="insights-list" class="insights-list"></div>
+        </article>
+
+        <div class="suggest-stack">
+          <article class="card">
+            <div class="card-head" style="margin-bottom: 8px;">
+              <div>
+                <span class="card-eyebrow">CTR Boosters</span>
+                <h3 class="card-title">Title Optimisation Suggestions</h3>
+              </div>
+            </div>
+            <p id="pw-suggest-sub" class="suggest-sub">Click a power word to append it directly to your title:</p>
+            <div id="pw-suggest-pills" class="pill-group"></div>
+          </article>
+
+          <article class="card">
+            <div class="card-head" style="margin-bottom: 8px;">
+              <div>
+                <span class="card-eyebrow">Search Discovery</span>
+                <h3 class="card-title">Recommended Tags to Add</h3>
+              </div>
+            </div>
+            <p id="tag-suggest-sub" class="suggest-sub">Click any tag below to add it to your video tags:</p>
+            <div id="tag-suggest-pills" class="pill-group"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Exported weights (works offline via file://, localhost, and GitHub Pages) -->
+  <script src="model/model_weights.js"></script>
+  <script src="js/ml_engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

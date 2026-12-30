@@ -20,6 +20,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from dataset.generate_data   import generate_youtube_data
 from utils.data_processing   import load_and_preprocess
 from utils.model_training    import train_models, save_models
+from export_model            import export_models_to_json
 
 
 def main() -> None:
@@ -39,12 +40,17 @@ def main() -> None:
     lr_pipeline, rf_pipeline, _, _ = train_models(df)
     print()
 
-    # 4. Persist
+    # 4. Persist (.pkl + browser JSON weights)
     save_models(lr_pipeline, rf_pipeline, model_dir="model")
+    export_models_to_json(
+        rf_path="model/rf_model.pkl",
+        lr_path="model/lr_model.pkl",
+        output_path="model/model_weights.json",
+    )
 
     print("\n" + "=" * 60)
     print("  [OK] Pipeline complete!")
-    print("  [OK] Launch the app:  streamlit run app/main.py")
+    print("  [OK] Open index.html via a local web server or GitHub Pages")
     print("=" * 60)
 
 
